@@ -84,7 +84,7 @@
             this.LoginWrapperPanel.Name = "LoginWrapperPanel";
             this.LoginWrapperPanel.Padding = new System.Windows.Forms.Padding(10);
             this.LoginWrapperPanel.Size = new System.Drawing.Size(422, 213);
-            this.LoginWrapperPanel.TabIndex = 3;
+            this.LoginWrapperPanel.TabIndex = 2;
             // 
             // PasswordTextBoxWrapperPanel
             // 
@@ -197,7 +197,7 @@
             this.LoginButtonsPanel.Location = new System.Drawing.Point(20, 433);
             this.LoginButtonsPanel.Name = "LoginButtonsPanel";
             this.LoginButtonsPanel.Size = new System.Drawing.Size(422, 100);
-            this.LoginButtonsPanel.TabIndex = 2;
+            this.LoginButtonsPanel.TabIndex = 3;
             // 
             // AccountNotExistsLink
             // 

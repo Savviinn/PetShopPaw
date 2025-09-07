@@ -31,12 +31,12 @@ namespace PetShopPaw
                 return;
             }
             // Заборона створення аккаунту з паролем меншим за 6 символів
-            if (PasswordTextBox.Text.Length < 6) {
+            if (PasswordConfirmTextBox.Text.Length < 6) {
                 MessageBox.Show(this, "Пароль має містити не менше 6 символів", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             // Заборона створення аккаунту, якщо паролі не співпадають
-            if (PasswordTextBox.Text != PasswordConfirmTextBox.Text) {
+            if (PasswordConfirmTextBox.Text != PasswordTextBox.Text) {
                 MessageBox.Show(this, "Паролі не співпадають", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
@@ -63,7 +63,7 @@ namespace PetShopPaw
             query = "INSERT INTO user (login, password) VALUES (@l, SHA2(@p, 256))";
             cmd = new MySql.Data.MySqlClient.MySqlCommand(query, db.GetConnection());
             cmd.Parameters.AddWithValue("@l", LoginTextBox.Text);
-            cmd.Parameters.AddWithValue("@p", PasswordTextBox.Text);
+            cmd.Parameters.AddWithValue("@p", PasswordConfirmTextBox.Text);
 
             cmd.ExecuteNonQuery();
             db.CloseConnection();

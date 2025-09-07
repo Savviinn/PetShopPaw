@@ -32,11 +32,6 @@
             this.RegisterLogo = new System.Windows.Forms.PictureBox();
             this.AppPanel = new System.Windows.Forms.Panel();
             this.RegisterWrapperPanel = new System.Windows.Forms.Panel();
-            this.PasswordTextBoxWrapperPanel = new System.Windows.Forms.Panel();
-            this.PasswordTextBoxPanel = new System.Windows.Forms.Panel();
-            this.PasswordTextBox = new System.Windows.Forms.TextBox();
-            this.PasswordImagePanel = new System.Windows.Forms.Panel();
-            this.PasswordImage = new System.Windows.Forms.PictureBox();
             this.PasswordConfirmTextBoxWrapperPanel = new System.Windows.Forms.Panel();
             this.PasswordConfirmTextBoxPanel = new System.Windows.Forms.Panel();
             this.PasswordConfirmTextBox = new System.Windows.Forms.TextBox();
@@ -46,19 +41,20 @@
             this.RegisterTextBoxPanel = new System.Windows.Forms.Panel();
             this.LoginTextBox = new System.Windows.Forms.TextBox();
             this.RegisterImagePanel = new System.Windows.Forms.Panel();
-            this.LoginImage = new System.Windows.Forms.PictureBox();
+            this.RegisterImage = new System.Windows.Forms.PictureBox();
             this.LoginButtonsPanel = new System.Windows.Forms.Panel();
             this.HasAccountLink = new System.Windows.Forms.LinkLabel();
             this.LoginLabelPanel = new System.Windows.Forms.Panel();
             this.RegisterLabel = new System.Windows.Forms.Label();
+            this.PasswordTextBoxWrapperPanel = new System.Windows.Forms.Panel();
+            this.PasswordTextBoxPanel = new System.Windows.Forms.Panel();
+            this.PasswordTextBox = new System.Windows.Forms.TextBox();
+            this.PasswordImagePanel = new System.Windows.Forms.Panel();
+            this.PasswordImage = new System.Windows.Forms.PictureBox();
             this.RegisterLogoPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.RegisterLogo)).BeginInit();
             this.AppPanel.SuspendLayout();
             this.RegisterWrapperPanel.SuspendLayout();
-            this.PasswordTextBoxWrapperPanel.SuspendLayout();
-            this.PasswordTextBoxPanel.SuspendLayout();
-            this.PasswordImagePanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PasswordImage)).BeginInit();
             this.PasswordConfirmTextBoxWrapperPanel.SuspendLayout();
             this.PasswordConfirmTextBoxPanel.SuspendLayout();
             this.PasswordConfirmImagePanel.SuspendLayout();
@@ -66,9 +62,13 @@
             this.RegisterTextBoxWrapperPanel.SuspendLayout();
             this.RegisterTextBoxPanel.SuspendLayout();
             this.RegisterImagePanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.LoginImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.RegisterImage)).BeginInit();
             this.LoginButtonsPanel.SuspendLayout();
             this.LoginLabelPanel.SuspendLayout();
+            this.PasswordTextBoxWrapperPanel.SuspendLayout();
+            this.PasswordTextBoxPanel.SuspendLayout();
+            this.PasswordImagePanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.PasswordImage)).BeginInit();
             this.SuspendLayout();
             // 
             // RegisterButton
@@ -141,66 +141,14 @@
             this.RegisterWrapperPanel.Size = new System.Drawing.Size(422, 243);
             this.RegisterWrapperPanel.TabIndex = 3;
             // 
-            // PasswordTextBoxWrapperPanel
-            // 
-            this.PasswordTextBoxWrapperPanel.Controls.Add(this.PasswordTextBoxPanel);
-            this.PasswordTextBoxWrapperPanel.Controls.Add(this.PasswordImagePanel);
-            this.PasswordTextBoxWrapperPanel.Location = new System.Drawing.Point(13, 101);
-            this.PasswordTextBoxWrapperPanel.Name = "PasswordTextBoxWrapperPanel";
-            this.PasswordTextBoxWrapperPanel.Size = new System.Drawing.Size(396, 70);
-            this.PasswordTextBoxWrapperPanel.TabIndex = 2;
-            // 
-            // PasswordTextBoxPanel
-            // 
-            this.PasswordTextBoxPanel.Controls.Add(this.PasswordTextBox);
-            this.PasswordTextBoxPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PasswordTextBoxPanel.Location = new System.Drawing.Point(70, 0);
-            this.PasswordTextBoxPanel.Name = "PasswordTextBoxPanel";
-            this.PasswordTextBoxPanel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 20);
-            this.PasswordTextBoxPanel.Size = new System.Drawing.Size(326, 70);
-            this.PasswordTextBoxPanel.TabIndex = 1;
-            // 
-            // PasswordTextBox
-            // 
-            this.PasswordTextBox.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.PasswordTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.PasswordTextBox.Location = new System.Drawing.Point(0, 16);
-            this.PasswordTextBox.MaxLength = 100;
-            this.PasswordTextBox.Name = "PasswordTextBox";
-            this.PasswordTextBox.Size = new System.Drawing.Size(326, 34);
-            this.PasswordTextBox.TabIndex = 0;
-            this.PasswordTextBox.UseSystemPasswordChar = true;
-            this.PasswordTextBox.WordWrap = false;
-            // 
-            // PasswordImagePanel
-            // 
-            this.PasswordImagePanel.Controls.Add(this.PasswordImage);
-            this.PasswordImagePanel.Dock = System.Windows.Forms.DockStyle.Left;
-            this.PasswordImagePanel.Location = new System.Drawing.Point(0, 0);
-            this.PasswordImagePanel.Name = "PasswordImagePanel";
-            this.PasswordImagePanel.Padding = new System.Windows.Forms.Padding(0, 0, 20, 20);
-            this.PasswordImagePanel.Size = new System.Drawing.Size(70, 70);
-            this.PasswordImagePanel.TabIndex = 0;
-            // 
-            // PasswordImage
-            // 
-            this.PasswordImage.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PasswordImage.Image = global::PetShopPaw.Properties.Resources.password_icon_3064155;
-            this.PasswordImage.Location = new System.Drawing.Point(0, 0);
-            this.PasswordImage.Name = "PasswordImage";
-            this.PasswordImage.Size = new System.Drawing.Size(50, 50);
-            this.PasswordImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.PasswordImage.TabIndex = 0;
-            this.PasswordImage.TabStop = false;
-            // 
             // PasswordConfirmTextBoxWrapperPanel
             // 
             this.PasswordConfirmTextBoxWrapperPanel.Controls.Add(this.PasswordConfirmTextBoxPanel);
             this.PasswordConfirmTextBoxWrapperPanel.Controls.Add(this.PasswordConfirmImagePanel);
-            this.PasswordConfirmTextBoxWrapperPanel.Location = new System.Drawing.Point(13, 170);
+            this.PasswordConfirmTextBoxWrapperPanel.Location = new System.Drawing.Point(13, 173);
             this.PasswordConfirmTextBoxWrapperPanel.Name = "PasswordConfirmTextBoxWrapperPanel";
             this.PasswordConfirmTextBoxWrapperPanel.Size = new System.Drawing.Size(396, 70);
-            this.PasswordConfirmTextBoxWrapperPanel.TabIndex = 1;
+            this.PasswordConfirmTextBoxWrapperPanel.TabIndex = 2;
             // 
             // PasswordConfirmTextBoxPanel
             // 
@@ -277,7 +225,7 @@
             // 
             // RegisterImagePanel
             // 
-            this.RegisterImagePanel.Controls.Add(this.LoginImage);
+            this.RegisterImagePanel.Controls.Add(this.RegisterImage);
             this.RegisterImagePanel.Dock = System.Windows.Forms.DockStyle.Left;
             this.RegisterImagePanel.Location = new System.Drawing.Point(0, 0);
             this.RegisterImagePanel.Name = "RegisterImagePanel";
@@ -285,16 +233,16 @@
             this.RegisterImagePanel.Size = new System.Drawing.Size(70, 70);
             this.RegisterImagePanel.TabIndex = 0;
             // 
-            // LoginImage
+            // RegisterImage
             // 
-            this.LoginImage.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LoginImage.Image = global::PetShopPaw.Properties.Resources.login_icon_12123009;
-            this.LoginImage.Location = new System.Drawing.Point(0, 0);
-            this.LoginImage.Name = "LoginImage";
-            this.LoginImage.Size = new System.Drawing.Size(50, 50);
-            this.LoginImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.LoginImage.TabIndex = 0;
-            this.LoginImage.TabStop = false;
+            this.RegisterImage.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.RegisterImage.Image = global::PetShopPaw.Properties.Resources.login_icon_12123009;
+            this.RegisterImage.Location = new System.Drawing.Point(0, 0);
+            this.RegisterImage.Name = "RegisterImage";
+            this.RegisterImage.Size = new System.Drawing.Size(50, 50);
+            this.RegisterImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.RegisterImage.TabIndex = 0;
+            this.RegisterImage.TabStop = false;
             // 
             // LoginButtonsPanel
             // 
@@ -304,7 +252,7 @@
             this.LoginButtonsPanel.Location = new System.Drawing.Point(20, 433);
             this.LoginButtonsPanel.Name = "LoginButtonsPanel";
             this.LoginButtonsPanel.Size = new System.Drawing.Size(422, 100);
-            this.LoginButtonsPanel.TabIndex = 2;
+            this.LoginButtonsPanel.TabIndex = 3;
             // 
             // HasAccountLink
             // 
@@ -339,6 +287,58 @@
             this.RegisterLabel.Text = "Реєстрація";
             this.RegisterLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // PasswordTextBoxWrapperPanel
+            // 
+            this.PasswordTextBoxWrapperPanel.Controls.Add(this.PasswordTextBoxPanel);
+            this.PasswordTextBoxWrapperPanel.Controls.Add(this.PasswordImagePanel);
+            this.PasswordTextBoxWrapperPanel.Location = new System.Drawing.Point(13, 104);
+            this.PasswordTextBoxWrapperPanel.Name = "PasswordTextBoxWrapperPanel";
+            this.PasswordTextBoxWrapperPanel.Size = new System.Drawing.Size(396, 70);
+            this.PasswordTextBoxWrapperPanel.TabIndex = 1;
+            // 
+            // PasswordTextBoxPanel
+            // 
+            this.PasswordTextBoxPanel.Controls.Add(this.PasswordTextBox);
+            this.PasswordTextBoxPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.PasswordTextBoxPanel.Location = new System.Drawing.Point(70, 0);
+            this.PasswordTextBoxPanel.Name = "PasswordTextBoxPanel";
+            this.PasswordTextBoxPanel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 20);
+            this.PasswordTextBoxPanel.Size = new System.Drawing.Size(326, 70);
+            this.PasswordTextBoxPanel.TabIndex = 1;
+            // 
+            // PasswordTextBox
+            // 
+            this.PasswordTextBox.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.PasswordTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.PasswordTextBox.Location = new System.Drawing.Point(0, 16);
+            this.PasswordTextBox.MaxLength = 64;
+            this.PasswordTextBox.Name = "PasswordTextBox";
+            this.PasswordTextBox.Size = new System.Drawing.Size(326, 34);
+            this.PasswordTextBox.TabIndex = 0;
+            this.PasswordTextBox.UseSystemPasswordChar = true;
+            this.PasswordTextBox.WordWrap = false;
+            // 
+            // PasswordImagePanel
+            // 
+            this.PasswordImagePanel.Controls.Add(this.PasswordImage);
+            this.PasswordImagePanel.Dock = System.Windows.Forms.DockStyle.Left;
+            this.PasswordImagePanel.Location = new System.Drawing.Point(0, 0);
+            this.PasswordImagePanel.Name = "PasswordImagePanel";
+            this.PasswordImagePanel.Padding = new System.Windows.Forms.Padding(0, 0, 20, 20);
+            this.PasswordImagePanel.Size = new System.Drawing.Size(70, 70);
+            this.PasswordImagePanel.TabIndex = 0;
+            // 
+            // PasswordImage
+            // 
+            this.PasswordImage.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.PasswordImage.Image = global::PetShopPaw.Properties.Resources.password_icon_3064155;
+            this.PasswordImage.Location = new System.Drawing.Point(0, 0);
+            this.PasswordImage.Name = "PasswordImage";
+            this.PasswordImage.Size = new System.Drawing.Size(50, 50);
+            this.PasswordImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PasswordImage.TabIndex = 0;
+            this.PasswordImage.TabStop = false;
+            // 
             // RegisterForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -354,11 +354,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.RegisterLogo)).EndInit();
             this.AppPanel.ResumeLayout(false);
             this.RegisterWrapperPanel.ResumeLayout(false);
-            this.PasswordTextBoxWrapperPanel.ResumeLayout(false);
-            this.PasswordTextBoxPanel.ResumeLayout(false);
-            this.PasswordTextBoxPanel.PerformLayout();
-            this.PasswordImagePanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.PasswordImage)).EndInit();
             this.PasswordConfirmTextBoxWrapperPanel.ResumeLayout(false);
             this.PasswordConfirmTextBoxPanel.ResumeLayout(false);
             this.PasswordConfirmTextBoxPanel.PerformLayout();
@@ -368,9 +363,14 @@
             this.RegisterTextBoxPanel.ResumeLayout(false);
             this.RegisterTextBoxPanel.PerformLayout();
             this.RegisterImagePanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.LoginImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.RegisterImage)).EndInit();
             this.LoginButtonsPanel.ResumeLayout(false);
             this.LoginLabelPanel.ResumeLayout(false);
+            this.PasswordTextBoxWrapperPanel.ResumeLayout(false);
+            this.PasswordTextBoxPanel.ResumeLayout(false);
+            this.PasswordTextBoxPanel.PerformLayout();
+            this.PasswordImagePanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.PasswordImage)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -383,24 +383,24 @@
         private System.Windows.Forms.Panel RegisterLogoPanel;
         private System.Windows.Forms.Panel AppPanel;
         private System.Windows.Forms.Panel RegisterWrapperPanel;
+        private System.Windows.Forms.Panel RegisterTextBoxWrapperPanel;
+        private System.Windows.Forms.Panel RegisterTextBoxPanel;
+        private System.Windows.Forms.TextBox LoginTextBox;
+        private System.Windows.Forms.Panel RegisterImagePanel;
+        private System.Windows.Forms.PictureBox RegisterImage;
+        private System.Windows.Forms.Panel LoginButtonsPanel;
+        private System.Windows.Forms.Panel LoginLabelPanel;
+        private System.Windows.Forms.Label RegisterLabel;
         private System.Windows.Forms.Panel PasswordConfirmTextBoxWrapperPanel;
         private System.Windows.Forms.Panel PasswordConfirmTextBoxPanel;
         private System.Windows.Forms.TextBox PasswordConfirmTextBox;
         private System.Windows.Forms.Panel PasswordConfirmImagePanel;
         private System.Windows.Forms.PictureBox PasswordConfirmImage;
-        private System.Windows.Forms.Panel RegisterTextBoxWrapperPanel;
-        private System.Windows.Forms.Panel RegisterTextBoxPanel;
-        private System.Windows.Forms.TextBox LoginTextBox;
-        private System.Windows.Forms.Panel RegisterImagePanel;
-        private System.Windows.Forms.PictureBox LoginImage;
-        private System.Windows.Forms.Panel LoginButtonsPanel;
-        private System.Windows.Forms.Panel LoginLabelPanel;
-        private System.Windows.Forms.Label RegisterLabel;
+        private System.Windows.Forms.LinkLabel HasAccountLink;
         private System.Windows.Forms.Panel PasswordTextBoxWrapperPanel;
         private System.Windows.Forms.Panel PasswordTextBoxPanel;
         private System.Windows.Forms.TextBox PasswordTextBox;
         private System.Windows.Forms.Panel PasswordImagePanel;
         private System.Windows.Forms.PictureBox PasswordImage;
-        private System.Windows.Forms.LinkLabel HasAccountLink;
     }
 }

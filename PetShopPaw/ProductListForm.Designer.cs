@@ -26,15 +26,13 @@
         /// </summary>
         private void InitializeComponent() {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProductListForm));
             this.AppPanel = new System.Windows.Forms.Panel();
             this.MainPanel = new System.Windows.Forms.Panel();
             this.ProductList = new System.Windows.Forms.DataGridView();
             this.HeaderPanel = new System.Windows.Forms.Panel();
             this.LogoPanel = new System.Windows.Forms.Panel();
-            this.LogoTextLabel = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.PersonalAccountPanel = new System.Windows.Forms.Panel();
             this.PersonalAccountButton = new System.Windows.Forms.Button();
             this.ProductCountPanel = new System.Windows.Forms.Panel();
@@ -42,14 +40,16 @@
             this.ProductsCountLabel = new System.Windows.Forms.Label();
             this.OwnProductContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.SomeoneProductContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.LogoTextLabel = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.AppPanel.SuspendLayout();
             this.MainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ProductList)).BeginInit();
             this.HeaderPanel.SuspendLayout();
             this.LogoPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.PersonalAccountPanel.SuspendLayout();
             this.ProductCountPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // AppPanel
@@ -80,14 +80,14 @@
             this.ProductList.BackgroundColor = System.Drawing.SystemColors.Control;
             this.ProductList.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.ProductList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.ProductList.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.ProductList.DefaultCellStyle = dataGridViewCellStyle1;
             this.ProductList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ProductList.GridColor = System.Drawing.SystemColors.ControlLight;
             this.ProductList.Location = new System.Drawing.Point(0, 0);
@@ -121,28 +121,6 @@
             this.LogoPanel.Name = "LogoPanel";
             this.LogoPanel.Size = new System.Drawing.Size(282, 100);
             this.LogoPanel.TabIndex = 2;
-            // 
-            // LogoTextLabel
-            // 
-            this.LogoTextLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LogoTextLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.LogoTextLabel.Location = new System.Drawing.Point(100, 0);
-            this.LogoTextLabel.Name = "LogoTextLabel";
-            this.LogoTextLabel.Size = new System.Drawing.Size(182, 100);
-            this.LogoTextLabel.TabIndex = 1;
-            this.LogoTextLabel.Text = "PET SHOP\r\nPAW";
-            this.LogoTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(100, 100);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
             // 
             // PersonalAccountPanel
             // 
@@ -210,6 +188,28 @@
             this.SomeoneProductContextMenuStrip.Name = "contextMenuStrip1";
             this.SomeoneProductContextMenuStrip.Size = new System.Drawing.Size(61, 4);
             // 
+            // LogoTextLabel
+            // 
+            this.LogoTextLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LogoTextLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.LogoTextLabel.Location = new System.Drawing.Point(100, 0);
+            this.LogoTextLabel.Name = "LogoTextLabel";
+            this.LogoTextLabel.Size = new System.Drawing.Size(182, 100);
+            this.LogoTextLabel.TabIndex = 1;
+            this.LogoTextLabel.Text = "PET SHOP\r\nPAW";
+            this.LogoTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(100, 100);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
             // ProductListForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -226,9 +226,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.ProductList)).EndInit();
             this.HeaderPanel.ResumeLayout(false);
             this.LogoPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.PersonalAccountPanel.ResumeLayout(false);
             this.ProductCountPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -246,8 +246,8 @@
         private System.Windows.Forms.DataGridView ProductList;
         private System.Windows.Forms.ContextMenuStrip OwnProductContextMenuStrip;
         private System.Windows.Forms.Panel LogoPanel;
+        private System.Windows.Forms.ContextMenuStrip SomeoneProductContextMenuStrip;
         private System.Windows.Forms.Label LogoTextLabel;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.ContextMenuStrip SomeoneProductContextMenuStrip;
     }
 }

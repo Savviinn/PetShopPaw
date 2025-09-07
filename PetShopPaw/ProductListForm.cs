@@ -15,8 +15,9 @@ namespace PetShopPaw
     {
         internal string currentUserName { get; private set; } = string.Empty;
         internal string currentUserPassword { get; private set; } = string.Empty;
-        internal uint currentUserID { get; private set; }
+        internal uint currentUserID { get; private set; } = 0;
         internal bool isAdmin { get; private set; } = false;
+        internal bool isAutorized { get; private set; } = false;
 
         public ProductListForm() {
             InitializeComponent();
@@ -44,7 +45,7 @@ namespace PetShopPaw
             );
             OwnProductContextMenuStrip.Items.Add("Редагувати", null, (s, e) => {
                 // Якщо є товар для обробки
-                if (ProductList.Tag != null) {
+                if (ProductList.Tag != null && isAutorized) {
                     uint productID = Convert.ToUInt32(ProductList.Tag);
                     this.Hide();
                     // Відкриваємо іншу форму для редагування товару
@@ -59,7 +60,7 @@ namespace PetShopPaw
             });
             OwnProductContextMenuStrip.Items.Add("Видалити", null, (s, e) => {
                 // Якщо є товар для обробки
-                if (ProductList.Tag != null) {
+                if (ProductList.Tag != null && isAutorized) {
                     uint productID = Convert.ToUInt32(ProductList.Tag);
 
                     // Виведення вікна підтвердження дії
@@ -117,9 +118,13 @@ namespace PetShopPaw
                 reader = cmd.ExecuteReader();
                 if (reader.Read()) {
                     isAdmin = true;
-                } else {
+                } 
+                else {
                     isAdmin = false;
                 }
+                reader.Close();
+
+                isAutorized = true;
             } 
             // Якщо оновлення не було, виводимо відповідну помилку
             else {
@@ -189,40 +194,23 @@ namespace PetShopPaw
             db.CloseConnection();
 
             // Форматуємо таблицю так, щоб всі стовпці автоматично змінювали свій розмір за змістом, а "опис" товару був на всю ширину
-            if (ProductList.Columns.Count > 0) {
-                ProductList.Columns["id"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["stock"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            if (ProductList.Columns.Count > 0) {                
                 ProductList.Columns["name"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                ProductList.Columns["name"].HeaderText = "Name";
+                ProductList.Columns["price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                ProductList.Columns["price"].HeaderText = "Price";
+                ProductList.Columns["stock"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                ProductList.Columns["stock"].HeaderText = "Stock";
 
                 ProductList.Columns["description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                ProductList.Columns["description"].HeaderText = "Description";
             }
         }
 
         private void ProductListForm_Load(object sender, EventArgs e) {
-            this.Hide();
-
-            LoginForm loginForm = new LoginForm();
-            loginForm.Location = this.Location;
-            // Показуємо форму для входу в аккаунт
-            // та закриваємо поточну форму, якщо не було входу в аккаунт
-            if (loginForm.ShowDialog(this) != DialogResult.OK) {
-                loginForm.Hide();
-                loginForm.Close();
-                this.Close();
-                return;
-            }
-            // Намагаємося оновити поточного користувача
-            if (!UpdateCurrentUser(loginForm.loggedUserName, loginForm.loggedUserPassword)) {
-                this.Close();
-                return;
-            }
-
             // Тільки після цього всього завантажуємо список товарів
             ProductListLoad();
             ProductList.ClearSelection();
-
-            this.Show();
         }
 
         private void ProductList_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e) {
@@ -264,6 +252,26 @@ namespace PetShopPaw
 
         private void PersonalAccountButton_Click(object sender, EventArgs e) {
             this.Hide(); // Приховуємо основну форму 
+
+            // Якщо користувач не був авторизований, то виводимо форму для входу в аккаунт замість особистого кабінету
+            if (!isAutorized) {
+                LoginForm loginForm = new LoginForm();
+                loginForm.Location = this.Location;
+                // Якщо не було входу в аккаунт, то закриваємо форму логіну
+                if (loginForm.ShowDialog(this) != DialogResult.OK) {
+                    loginForm.Hide();
+                    loginForm.Close();
+                    this.Show();
+                    return;
+                }
+                // Намагаємося оновити поточного користувача
+                if (!UpdateCurrentUser(loginForm.loggedUserName, loginForm.loggedUserPassword)) {
+                    this.Show();
+                    return;
+                }
+                // Якщо вхід успішний, то намагаємося завантажити особистий кабінет користувача
+            }
+
             var personalAccountForm = new PersonalAccountForm(currentUserID);
             personalAccountForm.Location = this.Location;
             // Виводимо форму особистого кабінету та оновлюємо таблицю цієї форми, якщо були зміни в тій
