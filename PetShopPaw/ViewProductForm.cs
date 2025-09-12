@@ -23,6 +23,10 @@ namespace PetShopPaw
         private void LoadProductData() {
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
+
             uint userID = 0;
             
             // Пошук товару в базі даних

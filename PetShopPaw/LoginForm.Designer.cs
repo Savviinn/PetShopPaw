@@ -287,7 +287,7 @@
             this.MaximizeBox = false;
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "LoginForm";
+            this.Text = "Авторизація";
             this.AppPanel.ResumeLayout(false);
             this.LoginWrapperPanel.ResumeLayout(false);
             this.PasswordTextBoxWrapperPanel.ResumeLayout(false);

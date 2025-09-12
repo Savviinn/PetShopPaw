@@ -196,9 +196,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(782, 403);
             this.Controls.Add(this.AppPanel);
+            this.MinimumSize = new System.Drawing.Size(800, 450);
             this.Name = "PersonalAccountForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "PersonalAccountForm";
+            this.Text = "Особистий кабінет";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.PersonalAccountForm_FormClosed);
             this.Load += new System.EventHandler(this.PersonalAccountForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.ProductList)).EndInit();

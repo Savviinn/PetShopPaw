@@ -89,6 +89,9 @@ namespace PetShopPaw
 
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return false;
+            }
 
             // Формуємо запит для отримання користувача з таким логіном та паролем
             string query = "SELECT * FROM user WHERE login=@l AND password=SHA2(@p, 256)";
@@ -138,6 +141,9 @@ namespace PetShopPaw
         private void ProductDelete(uint productID) {
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             string query;
             MySqlCommand cmd;
@@ -166,6 +172,9 @@ namespace PetShopPaw
             DB db = new DB();
             // Відкриваємо доступ до серверу
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             // Формуємо строку запиту отримання деяких стовпців з бази даних
             string query = "SELECT id, name, description, price, stock, userID FROM product";
@@ -196,14 +205,14 @@ namespace PetShopPaw
             // Форматуємо таблицю так, щоб всі стовпці автоматично змінювали свій розмір за змістом, а "опис" товару був на всю ширину
             if (ProductList.Columns.Count > 0) {                
                 ProductList.Columns["name"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["name"].HeaderText = "Name";
+                ProductList.Columns["name"].HeaderText = "Назва";
                 ProductList.Columns["price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["price"].HeaderText = "Price";
+                ProductList.Columns["price"].HeaderText = "Ціна";
                 ProductList.Columns["stock"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["stock"].HeaderText = "Stock";
+                ProductList.Columns["stock"].HeaderText = "В наявності";
 
                 ProductList.Columns["description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                ProductList.Columns["description"].HeaderText = "Description";
+                ProductList.Columns["description"].HeaderText = "Опис";
             }
         }
 

@@ -19,14 +19,26 @@ namespace PetShopPaw
         }
 
         public void OpenConnection() {
-            if (connection.State == System.Data.ConnectionState.Closed) {
-                connection.Open();
+            try {
+                if (connection.State == System.Data.ConnectionState.Closed) {
+                    connection.Open();
+                }
+            }
+            catch(Exception ex) {
+                MessageBox.Show("Помилка підключення до бази даних: " + ex.Message, "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         public void CloseConnection() {
-            if (connection.State == System.Data.ConnectionState.Open) {
-                connection.Close();
+            try {
+                if (connection.State == System.Data.ConnectionState.Open) {
+                    connection.Close();
+                }
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Помилка закриття підключення до бази даних: " + ex.Message, "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

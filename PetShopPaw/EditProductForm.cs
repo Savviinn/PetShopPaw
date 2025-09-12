@@ -26,6 +26,10 @@ namespace PetShopPaw
 
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                this.Close();
+                return;
+            }
 
             string query = "SELECT * FROM admin WHERE userID=@uID";
             var cmd = new MySqlCommand(query, db.GetConnection());
@@ -43,6 +47,9 @@ namespace PetShopPaw
         private void LoadProductData() {
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             string query;
             MySqlCommand cmd;
@@ -56,8 +63,8 @@ namespace PetShopPaw
             if (reader.Read()) {
                 ProductNameTextBox.Text = reader.GetString("name");
                 ProductDescriptionTextBox.Text = reader.GetString("description");
-                ProductPriceTextBox.Text = reader.GetDecimal("price").ToString();
-                ProductStockTextBox.Text = reader.GetInt32("stock").ToString();
+                ProductPriceNumeric.Value = reader.GetDecimal("price");
+                ProductStockNumeric.Value = reader.GetInt32("stock");
             }
             reader.Close();
 
@@ -67,6 +74,18 @@ namespace PetShopPaw
         private void UpdateProductData() { 
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
+
+            // Ім'я товару повинно бути не порожнім,
+            // Опис товару може бути порожнім,
+            // Ціна повинна бути не порожньою, але NumericUpDown самостійно не дозволяє порожнє значення,
+            // Кількість товарів повинна бути не порожньою, але NumericUpDown самостійно не дозволяє порожнє значення
+            // Ідентифікатор користувача береться з основної форми
+            if (string.IsNullOrWhiteSpace(ProductNameTextBox.Text)) {
+                return;
+            }
 
             string query;
             MySqlCommand cmd;
@@ -86,8 +105,8 @@ namespace PetShopPaw
             }
             cmd.Parameters.AddWithValue("@n", ProductNameTextBox.Text);
             cmd.Parameters.AddWithValue("@d", ProductDescriptionTextBox.Text);
-            cmd.Parameters.AddWithValue("@p", Convert.ToDecimal(ProductPriceTextBox.Text));
-            cmd.Parameters.AddWithValue("@s", Convert.ToInt32(ProductStockTextBox.Text));
+            cmd.Parameters.AddWithValue("@p", Convert.ToDecimal(ProductPriceNumeric.Value));
+            cmd.Parameters.AddWithValue("@s", Convert.ToInt32(ProductStockNumeric.Value));
             cmd.Parameters.AddWithValue("@id", productID);
 
             cmd.ExecuteNonQuery();

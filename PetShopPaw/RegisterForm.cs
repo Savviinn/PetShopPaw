@@ -43,6 +43,9 @@ namespace PetShopPaw
 
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             // Пошук аккаунта з даним логіном
             string query = "SELECT * FROM user WHERE login=@l";

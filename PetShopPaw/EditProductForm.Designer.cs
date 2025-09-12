@@ -30,8 +30,6 @@
             this.ConfirmPanel = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.ProductStockLabel = new System.Windows.Forms.Label();
-            this.ProductStockTextBox = new System.Windows.Forms.TextBox();
-            this.ProductPriceTextBox = new System.Windows.Forms.TextBox();
             this.ProductPriceLabel = new System.Windows.Forms.Label();
             this.ProductDescriptionTextBox = new System.Windows.Forms.TextBox();
             this.CancelAddProductButton = new System.Windows.Forms.Button();
@@ -42,12 +40,16 @@
             this.AppPanel = new System.Windows.Forms.Panel();
             this.ButtonsPanel = new System.Windows.Forms.Panel();
             this.CancelPanel = new System.Windows.Forms.Panel();
+            this.ProductPriceNumeric = new System.Windows.Forms.NumericUpDown();
+            this.ProductStockNumeric = new System.Windows.Forms.NumericUpDown();
             this.ConfirmPanel.SuspendLayout();
             this.panel1.SuspendLayout();
             this.MainPanel.SuspendLayout();
             this.AppPanel.SuspendLayout();
             this.ButtonsPanel.SuspendLayout();
             this.CancelPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ProductPriceNumeric)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ProductStockNumeric)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -102,22 +104,6 @@
             this.ProductStockLabel.TabIndex = 7;
             this.ProductStockLabel.Text = "Товару в наявності";
             // 
-            // ProductStockTextBox
-            // 
-            this.ProductStockTextBox.Location = new System.Drawing.Point(230, 277);
-            this.ProductStockTextBox.Margin = new System.Windows.Forms.Padding(10);
-            this.ProductStockTextBox.Name = "ProductStockTextBox";
-            this.ProductStockTextBox.Size = new System.Drawing.Size(530, 27);
-            this.ProductStockTextBox.TabIndex = 6;
-            // 
-            // ProductPriceTextBox
-            // 
-            this.ProductPriceTextBox.Location = new System.Drawing.Point(230, 230);
-            this.ProductPriceTextBox.Margin = new System.Windows.Forms.Padding(10);
-            this.ProductPriceTextBox.Name = "ProductPriceTextBox";
-            this.ProductPriceTextBox.Size = new System.Drawing.Size(530, 27);
-            this.ProductPriceTextBox.TabIndex = 5;
-            // 
             // ProductPriceLabel
             // 
             this.ProductPriceLabel.AutoSize = true;
@@ -171,10 +157,10 @@
             // 
             // MainPanel
             // 
+            this.MainPanel.Controls.Add(this.ProductStockNumeric);
+            this.MainPanel.Controls.Add(this.ProductPriceNumeric);
             this.MainPanel.Controls.Add(this.panel1);
             this.MainPanel.Controls.Add(this.ProductStockLabel);
-            this.MainPanel.Controls.Add(this.ProductStockTextBox);
-            this.MainPanel.Controls.Add(this.ProductPriceTextBox);
             this.MainPanel.Controls.Add(this.ProductPriceLabel);
             this.MainPanel.Controls.Add(this.ProductDescriptionTextBox);
             this.MainPanel.Controls.Add(this.ProductDescriptionLabel);
@@ -228,12 +214,36 @@
             this.CancelPanel.Size = new System.Drawing.Size(200, 106);
             this.CancelPanel.TabIndex = 1;
             // 
+            // ProductPriceNumeric
+            // 
+            this.ProductPriceNumeric.Location = new System.Drawing.Point(230, 231);
+            this.ProductPriceNumeric.Maximum = new decimal(new int[] {
+            1410065407,
+            2,
+            0,
+            131072});
+            this.ProductPriceNumeric.Name = "ProductPriceNumeric";
+            this.ProductPriceNumeric.Size = new System.Drawing.Size(530, 27);
+            this.ProductPriceNumeric.TabIndex = 9;
+            this.ProductPriceNumeric.ThousandsSeparator = true;
+            // 
+            // ProductStockNumeric
+            // 
+            this.ProductStockNumeric.Location = new System.Drawing.Point(230, 278);
+            this.ProductStockNumeric.Maximum = new decimal(new int[] {
+            100000000,
+            0,
+            0,
+            0});
+            this.ProductStockNumeric.Name = "ProductStockNumeric";
+            this.ProductStockNumeric.Size = new System.Drawing.Size(530, 27);
+            this.ProductStockNumeric.TabIndex = 10;
+            this.ProductStockNumeric.ThousandsSeparator = true;
+            // 
             // EditProductForm
             // 
-            this.AcceptButton = this.ConfirmAddProductButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.CancelButton = this.CancelAddProductButton;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.AppPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -249,6 +259,8 @@
             this.AppPanel.ResumeLayout(false);
             this.ButtonsPanel.ResumeLayout(false);
             this.CancelPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.ProductPriceNumeric)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ProductStockNumeric)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -260,8 +272,6 @@
         private System.Windows.Forms.Panel ConfirmPanel;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label ProductStockLabel;
-        private System.Windows.Forms.TextBox ProductStockTextBox;
-        private System.Windows.Forms.TextBox ProductPriceTextBox;
         private System.Windows.Forms.Label ProductPriceLabel;
         private System.Windows.Forms.TextBox ProductDescriptionTextBox;
         private System.Windows.Forms.Button CancelAddProductButton;
@@ -272,5 +282,7 @@
         private System.Windows.Forms.Panel AppPanel;
         private System.Windows.Forms.Panel ButtonsPanel;
         private System.Windows.Forms.Panel CancelPanel;
+        private System.Windows.Forms.NumericUpDown ProductPriceNumeric;
+        private System.Windows.Forms.NumericUpDown ProductStockNumeric;
     }
 }

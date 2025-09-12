@@ -33,6 +33,9 @@ namespace PetShopPaw
 
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             // Шукаємо користувача з таким логіном та паролем
             string query = "SELECT * FROM user WHERE login=@l AND password=SHA2(@p, 256)";

@@ -69,6 +69,9 @@ namespace PetShopPaw
         private void ProductDelete(uint id) {
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             string query = "DELETE FROM product WHERE id=@id AND userID = @uID";
             MySqlCommand cmd = new MySqlCommand(query, db.GetConnection());
@@ -82,6 +85,9 @@ namespace PetShopPaw
         private void ProductListLoad() {
             DB db = new DB();
             db.OpenConnection();
+            if (db.GetConnection().State != ConnectionState.Open) {
+                return;
+            }
 
             //Завантаження товарів з БД конкретного користувача
             string query = "SELECT id, name, description, price, stock FROM product WHERE userID = @uID";
@@ -104,12 +110,15 @@ namespace PetShopPaw
 
             // Форматування стовпців товарів
             if (ProductList.Columns.Count > 0) {
-                ProductList.Columns["id"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                ProductList.Columns["stock"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-
                 ProductList.Columns["name"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                ProductList.Columns["name"].HeaderText = "Назва";
+                ProductList.Columns["price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                ProductList.Columns["price"].HeaderText = "Ціна";
+                ProductList.Columns["stock"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                ProductList.Columns["stock"].HeaderText = "В наявністі";
+
                 ProductList.Columns["description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                ProductList.Columns["description"].HeaderText = "Опис";
             }
         }
 

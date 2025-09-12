@@ -33,6 +33,8 @@
             this.ProductList = new System.Windows.Forms.DataGridView();
             this.HeaderPanel = new System.Windows.Forms.Panel();
             this.LogoPanel = new System.Windows.Forms.Panel();
+            this.LogoTextLabel = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.PersonalAccountPanel = new System.Windows.Forms.Panel();
             this.PersonalAccountButton = new System.Windows.Forms.Button();
             this.ProductCountPanel = new System.Windows.Forms.Panel();
@@ -40,16 +42,14 @@
             this.ProductsCountLabel = new System.Windows.Forms.Label();
             this.OwnProductContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.SomeoneProductContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.LogoTextLabel = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.AppPanel.SuspendLayout();
             this.MainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ProductList)).BeginInit();
             this.HeaderPanel.SuspendLayout();
             this.LogoPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.PersonalAccountPanel.SuspendLayout();
             this.ProductCountPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // AppPanel
@@ -122,6 +122,28 @@
             this.LogoPanel.Size = new System.Drawing.Size(282, 100);
             this.LogoPanel.TabIndex = 2;
             // 
+            // LogoTextLabel
+            // 
+            this.LogoTextLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LogoTextLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.LogoTextLabel.Location = new System.Drawing.Point(100, 0);
+            this.LogoTextLabel.Name = "LogoTextLabel";
+            this.LogoTextLabel.Size = new System.Drawing.Size(182, 100);
+            this.LogoTextLabel.TabIndex = 1;
+            this.LogoTextLabel.Text = "PET SHOP\r\nPAW";
+            this.LogoTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(100, 100);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
             // PersonalAccountPanel
             // 
             this.PersonalAccountPanel.Controls.Add(this.PersonalAccountButton);
@@ -188,28 +210,6 @@
             this.SomeoneProductContextMenuStrip.Name = "contextMenuStrip1";
             this.SomeoneProductContextMenuStrip.Size = new System.Drawing.Size(61, 4);
             // 
-            // LogoTextLabel
-            // 
-            this.LogoTextLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LogoTextLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.LogoTextLabel.Location = new System.Drawing.Point(100, 0);
-            this.LogoTextLabel.Name = "LogoTextLabel";
-            this.LogoTextLabel.Size = new System.Drawing.Size(182, 100);
-            this.LogoTextLabel.TabIndex = 1;
-            this.LogoTextLabel.Text = "PET SHOP\r\nPAW";
-            this.LogoTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(100, 100);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
-            // 
             // ProductListForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -219,16 +219,16 @@
             this.MinimumSize = new System.Drawing.Size(800, 450);
             this.Name = "ProductListForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "ProductListForm";
+            this.Text = "Pet shop Paw";
             this.Load += new System.EventHandler(this.ProductListForm_Load);
             this.AppPanel.ResumeLayout(false);
             this.MainPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.ProductList)).EndInit();
             this.HeaderPanel.ResumeLayout(false);
             this.LogoPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.PersonalAccountPanel.ResumeLayout(false);
             this.ProductCountPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
